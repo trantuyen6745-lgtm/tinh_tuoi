@@ -11,117 +11,146 @@
 <style>
 body{
     font-family: Arial, sans-serif;
-    max-width:500px;
-    margin:40px auto;
+    background:#f5f7fa;
     padding:20px;
+}
+
+.container{
+    max-width:450px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2{
     text-align:center;
+    color:#0066cc;
 }
 
 input{
-    width:220px;
-    padding:10px;
-    font-size:16px;
+    width:100%;
+    box-sizing:border-box;
+    padding:12px;
+    font-size:18px;
+    border:1px solid #ccc;
+    border-radius:8px;
 }
 
 button{
-    padding:10px 20px;
-    font-size:16px;
+    width:100%;
     margin-top:15px;
+    padding:12px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#0066cc;
+    color:white;
     cursor:pointer;
+}
+
+button:hover{
+    background:#0052a3;
 }
 
 .result{
     margin-top:20px;
+    text-align:center;
     font-size:24px;
     font-weight:bold;
-    color:#0066cc;
+    color:#009933;
+}
+
+.note{
+    margin-top:10px;
+    text-align:center;
+    color:#666;
+    font-size:14px;
 }
 </style>
 </head>
 
 <body>
 
-<h2>Tính tuổi của bé</h2>
+<div class="container">
+
+<h2>TÍNH TUỔI CỦA BÉ</h2>
 
 <input
     type="text"
     id="birthDate"
     placeholder="dd/mm/yyyy"
->
+    inputmode="numeric"
+    autocomplete="off">
 
-<br>
+<div class="note">
+Có thể nhập tay hoặc bấm vào ô để chọn lịch
+</div>
 
-<button onclick="calculateAge()">Tính tuổi</button>
+<button onclick="calculateAge()">
+TÍNH TUỔI
+</button>
 
 <div id="result" class="result"></div>
+
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <script>
 flatpickr("#birthDate", {
     dateFormat: "d/m/Y",
-    allowInput: true
+    allowInput: true,
+    disableMobile: true
 });
 
-function calculateAge() {
+function calculateAge(){
 
-    const value =
-        document.getElementById("birthDate").value;
+    const value = document.getElementById("birthDate").value.trim();
 
-    if (!value) {
+    if(!value){
         alert("Vui lòng nhập ngày sinh");
         return;
     }
 
     const parts = value.split("/");
 
-    const birthDate = new Date(
-        parts[2],
-        parts[1] - 1,
-        parts[0]
-    );
-
-    const today = new Date();
-
-    let years =
-        today.getFullYear() -
-        birthDate.getFullYear();
-
-    let months =
-        today.getMonth() -
-        birthDate.getMonth();
-
-    let days =
-        today.getDate() -
-        birthDate.getDate();
-
-    if (days < 0) {
-        months--;
-
-        const lastMonth =
-            new Date(
-                today.getFullYear(),
-                today.getMonth(),
-                0
-            );
-
-        days += lastMonth.getDate();
+    if(parts.length !== 3){
+        alert("Nhập đúng định dạng dd/mm/yyyy");
+        return;
     }
 
-    if (months < 0) {
+    const day = parseInt(parts[0]);
+    const month = parseInt(parts[1]) - 1;
+    const year = parseInt(parts[2]);
+
+    const birthDate = new Date(year, month, day);
+    const today = new Date();
+
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    let days = today.getDate() - birthDate.getDate();
+
+    if(days < 0){
+        months--;
+        const prevMonthDays = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            0
+        ).getDate();
+        days += prevMonthDays;
+    }
+
+    if(months < 0){
         years--;
         months += 12;
     }
 
-    const totalMonths =
-        years * 12 + months;
+    const totalMonths = years * 12 + months;
 
-    document.getElementById("result")
-        .innerHTML =
-        totalMonths +
-        " tháng " +
-        days +
-        " ngày";
+    document.getElementById("result").innerHTML =
+        totalMonths + " tháng " + days + " ngày";
 }
 </script>
 
