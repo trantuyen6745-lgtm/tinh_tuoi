@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tính tuổi của bé</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    max-width:500px;
+    margin:40px auto;
+    padding:20px;
+    text-align:center;
+}
+
+input{
+    width:220px;
+    padding:10px;
+    font-size:16px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+    color:#0066cc;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Tính tuổi của bé</h2>
+
+<input
+    type="text"
+    id="birthDate"
+    placeholder="dd/mm/yyyy"
+>
+
+<br>
+
+<button onclick="calculateAge()">Tính tuổi</button>
+
+<div id="result" class="result"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+flatpickr("#birthDate", {
+    dateFormat: "d/m/Y",
+    allowInput: true
+});
+
+function calculateAge() {
+
+    const value =
+        document.getElementById("birthDate").value;
+
+    if (!value) {
+        alert("Vui lòng nhập ngày sinh");
+        return;
+    }
+
+    const parts = value.split("/");
+
+    const birthDate = new Date(
+        parts[2],
+        parts[1] - 1,
+        parts[0]
+    );
+
+    const today = new Date();
+
+    let years =
+        today.getFullYear() -
+        birthDate.getFullYear();
+
+    let months =
+        today.getMonth() -
+        birthDate.getMonth();
+
+    let days =
+        today.getDate() -
+        birthDate.getDate();
+
+    if (days < 0) {
+        months--;
+
+        const lastMonth =
+            new Date(
+                today.getFullYear(),
+                today.getMonth(),
+                0
+            );
+
+        days += lastMonth.getDate();
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    const totalMonths =
+        years * 12 + months;
+
+    document.getElementById("result")
+        .innerHTML =
+        totalMonths +
+        " tháng " +
+        days +
+        " ngày";
+}
+</script>
+
+</body>
+</html>
